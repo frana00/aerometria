@@ -1,0 +1,203 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "749eee852be75ff987b4",
+  "position": {
+    "x": 20,
+    "y": 552,
+    "height": 258,
+    "width": 1390,
+    "z": 11,
+    "tabOrder": 11
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pruebas"
+                    }
+                  },
+                  "Property": "Regla"
+                }
+              },
+              "queryRef": "Pruebas.Regla",
+              "nativeQueryRef": "Regla"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pruebas"
+                    }
+                  },
+                  "Property": "Selecciones"
+                }
+              },
+              "queryRef": "Pruebas.Selecciones",
+              "nativeQueryRef": "Selecciones"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pruebas"
+                    }
+                  },
+                  "Property": "Evaluables"
+                }
+              },
+              "queryRef": "Pruebas.Evaluables",
+              "nativeQueryRef": "Evaluables"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pruebas"
+                    }
+                  },
+                  "Property": "Aciertos"
+                }
+              },
+              "queryRef": "Pruebas.Aciertos",
+              "nativeQueryRef": "Aciertos"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pruebas"
+                    }
+                  },
+                  "Property": "Tasa de aciertos"
+                }
+              },
+              "queryRef": "Pruebas.Tasa de aciertos",
+              "nativeQueryRef": "Tasa de aciertos"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Pruebas"
+                    }
+                  },
+                  "Property": "Aumentan"
+                }
+              },
+              "queryRef": "Pruebas.Aumentan",
+              "nativeQueryRef": "Aumentan"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Pruebas"
+                  }
+                },
+                "Property": "Tasa de aciertos"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Comparación de seis estrategias'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#153552'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

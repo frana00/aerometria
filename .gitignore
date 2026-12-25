@@ -1,0 +1,31 @@
+fuentes/
+__pycache__/
+.venv/
+
+salida/
+
+# Archivos locales, respaldos y credenciales
+.ipynb_checkpoints/
+.DS_Store
+.env
+.env.*
+*.pem
+*.key
+*.duckdb*
+*.parquet
+*.log
+*.html
+*.pdf
+*.pbix
+*.zip
+*.csv
+!datos/eda/ruta_mes.csv
+!datos/eda/cuotas.csv
+!datos/eda/grupo_mes.csv
+!datos/eda/despegues.csv
+
+# Caché y preferencias privadas de Desktop
+.pbi/
+*.abf
+*.pbit
+*.pbix.tmp

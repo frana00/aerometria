@@ -1,0 +1,92 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aerometría · Tráfico aéreo de Chile</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf3f6;color:#153552;font:15px/1.45 "Avenir Next","Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}header{background:#102e48;color:white}main,.nav{width:min(1380px,95vw);margin:auto}.nav,.toolbar,.brand,nav,.filters{display:flex;align-items:center;gap:16px;flex-wrap:wrap}.nav,.toolbar{justify-content:space-between}.nav{min-height:76px}.brand{font-size:25px;font-weight:700;letter-spacing:-.8px;gap:9px}nav{gap:4px}button,select{font:inherit;color:inherit;cursor:pointer}nav button{background:none;color:#cadbe3;border:0;border-bottom:3px solid transparent;padding:25px 13px 21px;font-weight:600}nav button[aria-current=true],nav button:hover{color:white;border-color:#5ce1c3}button:focus-visible,select:focus-visible{outline:3px solid #d28a39}h1{font-size:clamp(23px,2.3vw,35px);margin:0;letter-spacing:-1.1px;line-height:1.15}h2{margin:0 0 12px;font-size:18px;letter-spacing:-.3px}.toolbar{margin:25px 0 18px}label,.muted,footer{font-size:13px;color:#516b7e}.filters{gap:10px}select{display:block;font-weight:600;border:1px solid #cad8df;background:white;padding:8px 18px 8px 9px;border-radius:5px;max-width:240px;color:#153552;font-size:14px}.reset{background:none;border:0;font-size:13px;text-decoration:underline;align-self:flex-end;padding:9px 4px}.data{background:white;border:1px solid #dae5eb;border-radius:10px;overflow:hidden}.metrics,.charts{display:grid;grid-template-columns:repeat(4,1fr);padding:22px 0}.metrics{background:#f9fcfd;border-bottom:1px solid #dae5eb}.metric,section{padding:0 26px;min-width:0}.metric+div,section+section{border-left:1px solid #dae5eb}.metric b{display:block;font-size:clamp(22px,2.15vw,32px);letter-spacing:-.8px;margin-top:2px}.metric:first-child b{color:#00746f}.charts{grid-template-columns:1.25fr 1fr;min-height:284px}.plot{display:block;width:100%;max-height:330px}.bar{display:grid;align-items:center;grid-template-columns:minmax(85px,35%) 1fr minmax(69px,auto);gap:10px;font-size:13px;margin:11px 0}.bar i{display:block;height:12px;border-radius:1px}.bar b{text-align:right}.bars{max-height:290px;overflow:auto;padding-right:10px}.note{background:#e0f1ef;color:#155955;font-size:14px;padding:14px 25px}.detail{padding:20px 26px 23px}.scroll{overflow:auto;max-height:318px}table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px}td,th{border-bottom:1px solid #e4edf1;text-align:right;padding:9px 13px}th{position:sticky;top:0;background:#f1f6f8;font-size:13px}td:first-child,th:first-child{text-align:left;padding-left:9px}tbody tr:hover{background:#eaf6f4}footer{padding:16px 0 25px}svg text{font-family:inherit;fill:#425f74;font-size:13px}.legend{font-size:13px}.legend span{margin-right:20px}.empty{padding:35px 0}
+@media(max-width:960px){.nav{padding-top:14px}nav{width:100%;overflow:auto;flex-wrap:nowrap}nav button{padding:8px 10px;white-space:nowrap}.charts{grid-template-columns:1fr;gap:25px}.metrics{grid-template-columns:1fr 1fr;gap:15px 0}.metric,section,.detail{padding-left:14px;padding-right:14px}.metric+div,section+section{border:none}.filters{max-width:100%}select{max-width:200px}.toolbar{margin-top:18px}.bar{font-size:12px}.note{padding:13px}.plot{max-height:350px}}
+</style>
+<header><div class="nav"><div class="brand"><svg width="40" height="37" viewBox="0 0 40 37" aria-hidden="true"><path fill="#60dec1" d="M1 27L38 4 23 34l-6-11 12-11-17 10z"/><path fill="white" d="M1 33l12-7 2 4z"/></svg>Aerometría</div><nav></nav></div></header>
+<main><div class="toolbar"><div><h1></h1><div class="muted" id="sub"></div></div><div class="filters"></div></div><div class="data" aria-live="polite"></div>
+<footer>Aerometría · Análisis independiente con datos de la Junta de Aeronáutica Civil de Chile hasta noviembre de 2026.</footer></main>
+<script>
+const raw=/*DATOS*/,db={};for(const [k,[cols,rows]] of Object.entries(raw))db[k]=rows.map(row=>Object.fromEntries(cols.map((c,i)=>[c,row[i]])))
+const $=s=>document.querySelector(s),fmt=(v,d=0)=>v==null||!Number.isFinite(v)?'—':v.toLocaleString('es-CL',{minimumFractionDigits:d,maximumFractionDigits:d}),pc=v=>!Number.isFinite(v)?'—':fmt(v*100,2)+' %',sum=(a,k)=>a.reduce((n,x)=>n+(x[k]||0),0),keys=(a,k)=>[...new Set(a.map(x=>x[k]))].sort(),group=(a,k)=>keys(a,k).map(v=>[v,a.filter(x=>x[k]===v)]),pick=(a,k,v)=>!v?a:a.filter(x=>x[k]==v),rutas=Object.fromEntries(db.Rutas.map(x=>[x.Par,x])),name=k=>rutas[k]?.Ruta||k,teal='#007c77',navy='#153552',orange='#bd502d',palette=[teal,navy,orange,'#4a83ae','#88642d','#94619a']
+const labels=['Mercado','Competencia','Operaciones','Oportunidades','Predicción','Backtesting'],titles=['Mercado nacional','Competencia por ruta','Red de Concepción','Prioridades comerciales','Pronóstico a seis meses','Evaluación de estrategias']
+let tab=0,f={}
+function go(i){tab=i;f={year:'2025',scenario:'Equilibrado'};render()}
+function filter(key,title,values,all=true){return '<label>'+title+'<select data-key="'+key+'">'+(all?'<option value="">Todos</option>':'')+values.map(v=>'<option value="'+v+'" '+(f[key]==v?'selected':'')+'>'+name(v)+'</option>').join('')+'</select></label>'}
+function bars(rows,format=fmt,order=true){if(!rows.length)return '<p class="empty">Sin registros para esta selección.</p>';let max=Math.max(...rows.map(x=>x[1]),1e-10);if(order)rows.sort((a,b)=>b[1]-a[1]);return '<div class="bars">'+rows.map(([n,v,c])=>'<div class="bar"><span>'+n+'</span><div><i style="background:'+(c||teal)+';width:'+Math.max(0,v/max*100)+'%"></i></div><b>'+format(v)+'</b></div>').join('')+'</div>'}
+function chart(x,series){let max=Math.max(1,...series.flatMap(a=>a[1])),X=i=>60+i*485/Math.max(x.length-1,1),Y=v=>195-171*v/max
+let svg='<svg class="plot" viewBox="0 0 580 235" role="img" aria-label="Serie temporal">'
+for(let j=0;j<=4;j++){let v=max*j/4;svg+='<path d="M60 '+Y(v)+'H552" stroke="#dce8ec"/><text text-anchor="end" x="53" y="'+(Y(v)+4)+'">'+(v>=1e6?fmt(v/1e6,2)+' M':v>=1000?fmt(v/1000)+' mil':fmt(v,v%1?1:0))+'</text>'}
+x.forEach((n,i)=>svg+='<text x="'+X(i)+'" y="219" text-anchor="middle">'+n+'</text>')
+series.forEach(([n,a,c],j)=>{c=c||palette[j];svg+='<path fill="none" stroke="'+c+'" stroke-width="3" d="'+a.map((v,i)=>v==null?'':(a[i-1]==null?'M':'L')+X(i)+' '+Y(v)).join(' ')+'"/>';a.forEach((v,i)=>v!=null&&(svg+='<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="4" fill="'+c+'"><title>'+n+' · '+x[i]+' · '+fmt(v)+'</title></circle>'))})
+return svg+'</svg><div class="legend">'+series.map(([n,a,c],i)=>'<span style="color:'+(c||palette[i])+'">● '+n+'</span>').join('')+'</div>'}
+function mapa(a){let groups=group(a,'Par'),max=Math.max(...groups.map(([r,g])=>sum(g,'Vuelos'))),px=x=>80+(x+74)*22,py=y=>16+(-y-18)*11.4
+let svg='<svg class="plot" viewBox="0 0 480 310" role="img" aria-label="Conexiones de Concepción por ubicación geográfica">'
+for(let i=20;i<=40;i+=5)svg+='<path stroke="#e0e9ed" d="M30 '+py(-i)+'H457"/><text x="0" y="'+py(-i)+'">'+i+'° S</text>'
+for(const [k,g] of groups){let r=rutas[k],x=px(r.Longitud),y=py(r.Latitud),v=sum(g,'Vuelos'),ly=y+(r.Destino=="CJC"?-5:r.Destino=="ANF"?6:0)
+svg+='<path d="M'+px(-73.063)+' '+py(-36.77)+' Q'+(x+70)+' '+((y+py(-36.77))/2)+' '+x+' '+y+'" stroke="#84b9b7" fill="none"/><circle cx="'+x+'" cy="'+y+'" r="'+(3+8*Math.sqrt(v/max))+'" fill="'+teal+'"/><text x="290" y="'+(ly+4)+'">'+r.Destino+' · '+fmt(v)+'</text>'}
+return svg+'<circle cx="'+px(-73.063)+'" cy="'+py(-36.77)+'" r="6" fill="'+orange+'"/><text x="28" y="234">CCP</text></svg>'}
+function render(){
+$('nav').innerHTML=labels.map((n,i)=>'<button aria-current="'+(i==tab)+'" onclick="location.hash=pages['+i+']">'+n+'</button>').join('')
+$('h1').textContent=titles[tab]
+document.querySelector('nav [aria-current=true]').scrollIntoView({block:'nearest',inline:'nearest'})
+let filters='',sub='',ms=[],plots=[],note='',heads=[],rows=[],detail=''
+const red=()=>filter('net','Red',['Con Santiago','Sin Santiago']),byNet=a=>a.filter(x=>!f.net||rutas[x.Par].Red===f.net)
+if(tab<=1){
+let y=+f.year,n=y==2026?11:12,all=byNet(db.Trafico).filter(x=>x.Mes<=n),now=all.filter(x=>x.Anio==y)
+filters=filter('year','Año',keys(db.Trafico,'Anio'),false)+red()+(tab?filter('route','Par',keys(now,'Par')):filter('air','Grupo',keys(now,'Grupo')))
+let chosen=a=>tab?pick(a,'Par',f.route):pick(a,'Grupo',f.air)
+let curr=chosen(now),prev=chosen(all.filter(x=>x.Anio==y-1)),tot=sum(curr,'Pax'),base=sum(prev,'Pax'),groups=group(curr,'Grupo'),mm=db.Meses.slice(0,n),ts=a=>mm.map(m=>{const part=pick(a,'Mes',m.Mes);return part.length?sum(part,'Pax'):null}),hhi=a=>group(a,'Grupo').reduce((v,[k,g])=>v+(sum(g,'Pax')/sum(a,'Pax'))**2,0)
+sub=(n==11?'Enero–noviembre ':'Enero–diciembre ')+y+' · pasajeros de pago en ambos sentidos'
+ms=[['Pasajeros',fmt(tot)],['Cambio interanual',base?pc(tot/base-1):'—'],['Pares activos',keys(curr,'Par').length],tab?['HHI conjunto',fmt(hhi(curr),3)]:['Sin Santiago',pc(sum(curr.filter(x=>rutas[x.Par].Red=='Sin Santiago'),'Pax')/tot)]]
+plots=[['Pasajeros por mes',chart(mm.map(m=>m.Nombre),tab?groups.map(([k,g])=>[k,ts(g)]):[[y,ts(curr)],...(base?[[y-1,ts(prev),navy]]:[])])],[tab?'Cuota de pasajeros por grupo':'Tráfico por grupo',bars(groups.map(([k,g],i)=>[k,sum(g,'Pax')/(tab?tot:1),palette[i%6]]),tab?pc:fmt)]]
+detail='Mercados por volumen';heads=['Par','Código','Pasajeros','Año previo','Variación','Grupos','HHI']
+rows=group(curr,'Par').sort((a,b)=>sum(b[1],'Pax')-sum(a[1],'Pax')).map(([k,g])=>{let v=sum(g,'Pax'),u=sum(pick(prev,'Par',k),'Pax'),full=pick(now,'Par',k);return [name(k),k,fmt(v),u?fmt(u):'—',u?pc(v/u-1):'—',keys(full,'Grupo').length,fmt(hhi(full),3)]})
+note=tab?'Un HHI cercano a 1 indica mayor concentración. El HHI conjunto se calcula con las cuotas de todo el tráfico filtrado.':'La comparación usa los mismos meses del año anterior. Grupos y HHI describen el mercado completo de cada par, incluso al elegir una aerolínea.'
+}else if(tab==2){
+const src=db.Operaciones,yy=pick(src,'Ejercicio',f.op),gg=pick(yy,'Grupo',f.air),a=pick(gg,'Par',f.route)
+filters=filter('op','Año',keys(src,'Ejercicio'))+filter('air','Grupo',keys(yy,'Grupo'))+filter('route','Ruta',keys(gg,'Par'))
+sub='Siete conexiones · 2023–2025 · LATAM, SKY y JetSMART'
+let v=sum(a,'Vuelos')
+ms=[['Despegues',fmt(v)],['Pares con actividad',keys(a,'Par').length],['Familia A321',pc(sum(a.filter(x=>['A321','A21N'].includes(x.Avion)),'Vuelos')/v)],['Grupos',keys(a,'Grupo').length]]
+plots=[['Conexiones con CCP · esquema geográfico',mapa(a)],['Despegues por grupo',bars(group(a,'Grupo').map(([k,g])=>[k,sum(g,'Vuelos')]))]]
+note='Se cuentan despegues registrados en ambos sentidos. El esquema usa coordenadas aeroportuarias y arcos ilustrativos. No representa trayectorias reales.'
+heads=['Par','2023','2024','2025','Total'];detail='Despegues registrados por año';rows=group(a,'Par').map(([k,g])=>[name(k),...['2023','2024','2025'].map(y=>f.op&&f.op!=y?'—':fmt(sum(pick(g,'Ejercicio',y),'Vuelos'))),fmt(sum(g,'Vuelos'))])
+}else if(tab==3){
+let a=byNet(pick(db.Prioridades,'Escenario',f.scenario)).sort((a,b)=>a.Puesto-b.Puesto)
+filters=filter('scenario','Estrategia',db.Escenarios.map(x=>x.Escenario),false)+red()
+sub='Noviembre de 2026 · posiciones nacionales'
+ms=[['Mejor puesto visible',name(a[0].Par)],['Puntaje',fmt(a[0].Nota,2)],['Rutas elegibles',a.length],['Sin Santiago',a.filter(x=>!x.Par.includes('SCL')).length]]
+plots=[['Primeras cinco · puntos sobre 100',bars(a.slice(0,5).map(x=>[name(x.Par),x.Nota]),v=>fmt(v,2))],['Error histórico de esas cinco rutas',bars(a.slice(0,5).map(x=>[x.Par,x.Error,orange]),pc,false)]]
+note='El puesto indica prioridad de estudio. El filtro de red conserva la posición nacional. Cada escenario cambia los pesos de los seis indicadores.'
+detail='Comparación de rutas';heads=['Ruta','Puesto','Puntos','Volumen','Crecimiento','HHI','Proyección','Variabilidad','WAPE'];rows=a.map(x=>[name(x.Par),x.Puesto,fmt(x.Nota,2),fmt(x.Volumen),pc(x.Crecimiento),fmt(x.HHI,4),pc(x.Proyeccion),pc(x.Variabilidad),pc(x.Error)])
+}else if(tab==4){
+let pred=byNet(db.Pronosticos),err=byNet(db.Errores)
+filters=red()+filter('route','Ruta',keys([...pred,...err],'Par'))
+let a=pick(pred,'Par',f.route),e=pick(err,'Par',f.route),w=g=>sum(g,'Absoluto')/sum(g,'Real'),x=group(a,'Periodo'),z=group(e,'Algoritmo').sort((a,b)=>w(a[1])-w(b[1]))
+sub='Prueba de junio a noviembre de 2026 · proyección a mayo de 2027'
+ms=[['Pasajeros estimados',a.length?fmt(sum(a,'Central')):'—'],['Pares proyectados',keys(a,'Par').length],['WAPE SARIMA',pc(w(pick(e,'Algoritmo','SARIMA')))],['Pares de prueba',keys(e,'Par').length]]
+plots=[['Proyección mensual',x.length?chart(x.map(([k])=>k.slice(5)+'/'+k.slice(2,4)),[['Estimación',x.map(([k,g])=>sum(g,'Central'))],...(f.route?[['Inferior',x.map(([k,g])=>sum(g,'Baja')),navy],['Superior',x.map(([k,g])=>sum(g,'Alta')),orange]]:[])]):'Sin proyección para esta ruta.'],['Error WAPE · menor es mejor',bars(z.map(([k,g])=>[k,w(g),k=='SARIMA'?teal:navy]),pc,false)]]
+note='Selecciona una ruta para ver la banda empírica de error. La prueba y la proyección tienen distinta cobertura. Las estimaciones no son cifras oficiales.'
+detail='Errores de la prueba retrospectiva';heads=['Modelo','WAPE','MAE','RMSE','Observaciones'];rows=z.map(([k,g])=>[k,pc(w(g)),fmt(sum(g,'Absoluto')/g.length,2),fmt(Math.sqrt(sum(g,'Cuadrado')/g.length),2),g.length])
+}else{
+const a=byNet(pick(db.Pruebas,'Corte',f.cut)),n=g=>g.filter(x=>x.Acierto!=null).length,rate=g=>sum(g,'Acierto')/n(g),z=group(a,'Regla').sort((a,b)=>rate(b[1])-rate(a[1])),v=rate(pick(a,'Regla','Volumen')),u=rate(pick(a,'Regla','Equilibrado'))
+filters=filter('cut','Corte',keys(db.Pruebas,'Corte'))+red()
+sub='Decisiones semestrales · cinco plazas por estrategia antes de filtrar'
+ms=[['Equilibrado',pc(u)],['Solo volumen',pc(v)],['Diferencia en pp',fmt(100*(u-v),2)],['Cortes visibles',keys(a,'Corte').length]]
+let xx=keys(a,'Corte')
+plots=[['Tasa de aciertos',bars(z.filter(([k,g])=>n(g)).map(([k,g])=>[k,rate(g),k=='Equilibrado'?teal:navy]),pc,false)],['Aciertos por corte',chart(xx.map(x=>x.slice(5)+'/'+x.slice(2,4)),['Equilibrado','Volumen'].map(k=>[k,xx.map(x=>{const z=pick(pick(a,'Corte',x),'Regla',k);return n(z)?sum(z,'Acierto'):null})]))]]
+note='Cada estrategia elige cinco rutas por corte. Un acierto significa que la variación interanual de pasajeros de la ruta superó la nacional en los seis meses siguientes. La tasa excluye resultados incompletos. Al filtrar la red se conservan las selecciones originales.'
+detail='Resultados por regla de selección';heads=['Estrategia','Selecciones','Evaluables','Aciertos','Tasa','Crecen'];rows=z.map(([k,g])=>[k,g.length,n(g),sum(g,'Acierto'),pc(rate(g)),sum(g,'Positivo')])
+}
+$('#sub').textContent=sub
+$('.filters').innerHTML=filters+'<button class="reset" onclick="go(tab)">Restablecer</button>'
+document.querySelectorAll('select').forEach(el=>el.onchange=()=>{f[el.dataset.key]=el.value;if(['year','net','air','op'].includes(el.dataset.key))f.route='';if(['year','net','op'].includes(el.dataset.key))f.air='';render()})
+$('.data').innerHTML='<div class="metrics">'+ms.map(([k,v])=>'<div class="metric"><span class="muted">'+k+'</span><b>'+v+'</b></div>').join('')+'</div><div class="charts">'+plots.map(([k,v])=>'<section><h2>'+k+'</h2>'+v+'</section>').join('')+'</div><div class="note">'+note+'</div><div class="detail"><h2>'+detail+'</h2><div class="scroll"><table><thead><tr>'+heads.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div></div>'
+}
+const pages=['mercado','competencia','operaciones','oportunidades','prediccion','backtesting']
+function openPage(){go(Math.max(0,pages.indexOf(location.hash.slice(1))))}
+window.addEventListener('hashchange',openPage)
+openPage()
+</script></html>

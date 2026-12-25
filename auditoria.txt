@@ -1,0 +1,78 @@
+251117 filas [198401, 202512]
+nulos {'Año': 0, 'Mes': 0, 'Grupo': 0, 'ORIG_1': 0, 'DEST_1': 0, 'PASAJEROS': 0}
+meses {12: 42}
+26371 filas [202201, 202611]
+nulos {'Año': 0, 'Mes': 0, 'Grupo': 0, 'ORIG_1': 0, 'DEST_1': 0, 'PASAJEROS': 0}
+meses {12: 4, 11: 1}
+celdas en solapamiento 8165 distintas 0 diferencia absoluta 0
+dic 2025 todos 2545841
+rutas con mismo código []
+Año
+2019    14985505
+2020     6380708
+2021     9114243
+2022    13334839
+2023    15187862
+2024    16350408
+2025    16108293
+2026    14347772
+Name: PASAJEROS, dtype: int64
+Grupo
+DAP           133422
+JETSMART     2181227
+LATAM       10230068
+SKY          3563576
+Name: PASAJEROS, dtype: int64
+meses  grupos
+1      1          6
+2      1          7
+3      3          1
+4      1          1
+6      1          2
+7      1          3
+9      1          3
+12     1         10
+       2          7
+       3         12
+       4          7
+dtype: int64
+             pax  meses  grupos
+ruta
+CJC-SCL  2284480     12       4
+ANF-SCL  2096456     12       4
+IQQ-SCL  1423444     12       4
+CCP-SCL  1332624     12       4
+PMC-SCL  1322916     12       4
+            pax  meses  grupos
+ruta
+CJC-LSC  371846     12       3
+ANF-CCP  335692     12       3
+ANF-LSC  316168     12       3
+CCP-CJC  264446     12       3
+PMC-PUQ  224545     12       3
+rutas 59 12 meses 36 sin SCL 38
+un grupo anual             pax  meses  grupos
+ruta
+IPC-SCL  291994     12       1
+ARI-LSC   39462     12       1
+PUQ-WPU   39113     12       1
+ESR-SCL   36882     12       1
+ARI-CCP   22408     12       1
+enero-noviembre Año
+2025    14690164
+2026    14347772
+Name: PASAJEROS, dtype: int64
+2024 24 meses previos 35 continuas en prueba 34 WAPE estacional 0.1299212755879335
+2025 24 meses previos 37 continuas en prueba 35 WAPE estacional 0.1067463828176073
+2026 24 meses previos 36 continuas en prueba 34 WAPE estacional 0.07804364016137111
+KPI 3086 200201 202611
+[('D', 5369935, datetime.datetime(2000, 1, 1, 0, 0, tzinfo=<UTC>), datetime.datetime(2026, 11, 30, 23, 58, tzinfo=<UTC>)), ('W', 489622, datetime.datetime(2005, 10, 24, 17, 39, tzinfo=<UTC>), datetime.datetime(2026, 11, 30, 23, 24, tzinfo=<UTC>)), ('A', 5401466, datetime.datetime(2000, 1, 1, 0, 0, tzinfo=<UTC>), datetime.datetime(2026, 11, 30, 23, 58, tzinfo=<UTC>)), ('t', 1, datetime.datetime(2017, 1, 16, 20, 23, tzinfo=<UTC>), datetime.datetime(2017, 1, 16, 20, 23, tzinfo=<UTC>))]
+Grupo         DAP  JETSMART     LATAM       SKY
+ruta
+CJC-SCL  0.000004  0.184779  0.622201  0.193017
+CCP-CJC  0.000000  0.462582  0.502987  0.034430
+ANF-CCP  0.000000  0.366613  0.626813  0.006574
+2024 volumen ['ANF-SCL', 'CJC-SCL', 'IQQ-SCL', 'CCP-SCL', 'PMC-SCL', 'SCL-ZCO', 'LSC-SCL', 'CPO-SCL', 'PUQ-SCL', 'ARI-SCL'] superan mercado 3 sin registros anuales 0 mercado 0.0765444142170899
+2024 volumen y HHI ['PUQ-SCL', 'ANF-SCL', 'CCP-SCL', 'IPC-SCL', 'IQQ-SCL', 'CJC-SCL', 'CPO-SCL', 'CJC-LSC', 'ESR-SCL', 'SCL-ZOS'] superan mercado 5 sin registros anuales 0 mercado 0.0765444142170899
+2025 volumen ['CJC-SCL', 'ANF-SCL', 'IQQ-SCL', 'CCP-SCL', 'PMC-SCL', 'SCL-ZCO', 'LSC-SCL', 'CPO-SCL', 'PUQ-SCL', 'ARI-SCL'] superan mercado 2 sin registros anuales 0 mercado -0.014807887362810801
+2025 volumen y HHI ['CCP-SCL', 'SCL-ZCO', 'PUQ-SCL', 'IPC-SCL', 'CPO-SCL', 'PMC-SCL', 'ARI-SCL', 'ANF-SCL', 'BBA-SCL', 'LSC-SCL'] superan mercado 3 sin registros anuales 0 mercado -0.014807887362810801

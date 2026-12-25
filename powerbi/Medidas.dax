@@ -1,0 +1,179 @@
+// Trafico
+Año activo =
+    SELECTEDVALUE(Corte[Anio], 2025)
+
+// Trafico
+Pasajeros =
+    VAR y = [Año activo] RETURN CALCULATE(SUM(Trafico[Pax]), Trafico[Anio] = y)
+
+// Trafico
+Año previo comparable =
+    VAR y = [Año activo] VAR limite = IF(y = 2026, 11, 12) RETURN CALCULATE(SUM(Trafico[Pax]), Trafico[Anio] = y - 1, Trafico[Mes] <= limite)
+
+// Trafico
+Variación anual =
+    IF(NOT ISBLANK([Pasajeros]), DIVIDE([Pasajeros] - [Año previo comparable], [Año previo comparable]))
+
+// Trafico
+Pares activos =
+    VAR y = [Año activo] RETURN CALCULATE(DISTINCTCOUNT(Trafico[Par]), Trafico[Anio] = y)
+
+// Trafico
+Cuota de grupo =
+    DIVIDE([Pasajeros], CALCULATE([Pasajeros], REMOVEFILTERS(Grupos)))
+
+// Trafico
+Concentración =
+    VAR totalPax = CALCULATE([Pasajeros], REMOVEFILTERS(Grupos)) RETURN IF(totalPax > 0, CALCULATE(SUMX(VALUES(Grupos[Grupo]), POWER(DIVIDE([Pasajeros], totalPax), 2)), REMOVEFILTERS(Grupos)))
+
+// Trafico
+Grupos activos =
+    VAR y = [Año activo] RETURN CALCULATE(DISTINCTCOUNT(Trafico[Grupo]), Trafico[Anio] = y, REMOVEFILTERS(Grupos))
+
+// Trafico
+Cuota sin Santiago =
+    DIVIDE(CALCULATE([Pasajeros], KEEPFILTERS(Rutas[Red] = "Sin Santiago")), [Pasajeros])
+
+// Trafico
+Pares sin Santiago =
+    CALCULATE([Pares activos], KEEPFILTERS(Rutas[Red] = "Sin Santiago"))
+
+// Operaciones
+Despegues =
+    SUM(Operaciones[Vuelos])
+
+// Operaciones
+Pares operados =
+    DISTINCTCOUNT(Operaciones[Par])
+
+// Operaciones
+Familia A321 =
+    DIVIDE(CALCULATE([Despegues], KEEPFILTERS(Operaciones[Avion] IN {"A321","A21N"})), [Despegues])
+
+// Operaciones
+Latitud destino =
+    IF([Despegues] > 0, SELECTEDVALUE(Rutas[Latitud]))
+
+// Operaciones
+Longitud destino =
+    IF([Despegues] > 0, SELECTEDVALUE(Rutas[Longitud]))
+
+// Prioridades
+Estrategia activa =
+    SELECTEDVALUE(Escenarios[Escenario], "Equilibrado")
+
+// Prioridades
+Puntos =
+    VAR s = [Estrategia activa] RETURN IF(HASONEVALUE(Rutas[Par]), CALCULATE(MAX(Prioridades[Nota]), Prioridades[Escenario] = s))
+
+// Prioridades
+Posición =
+    VAR s = [Estrategia activa] RETURN IF(HASONEVALUE(Rutas[Par]), CALCULATE(MAX(Prioridades[Puesto]), Prioridades[Escenario] = s))
+
+// Prioridades
+Avance anual =
+    VAR s = [Estrategia activa] RETURN IF(HASONEVALUE(Rutas[Par]), CALCULATE(MAX(Prioridades[Crecimiento]), Prioridades[Escenario] = s))
+
+// Prioridades
+Variación prevista =
+    VAR s = [Estrategia activa] RETURN IF(HASONEVALUE(Rutas[Par]), CALCULATE(MAX(Prioridades[Proyeccion]), Prioridades[Escenario] = s))
+
+// Prioridades
+Variabilidad interanual =
+    VAR s = [Estrategia activa] RETURN IF(HASONEVALUE(Rutas[Par]), CALCULATE(MAX(Prioridades[Variabilidad]), Prioridades[Escenario] = s))
+
+// Prioridades
+Error previo =
+    VAR s = [Estrategia activa] RETURN IF(HASONEVALUE(Rutas[Par]), CALCULATE(MAX(Prioridades[Error]), Prioridades[Escenario] = s))
+
+// Prioridades
+HHI móvil =
+    VAR s = [Estrategia activa] RETURN IF(HASONEVALUE(Rutas[Par]), CALCULATE(MAX(Prioridades[HHI]), Prioridades[Escenario] = s))
+
+// Prioridades
+Pax móviles =
+    VAR s = [Estrategia activa] RETURN IF(HASONEVALUE(Rutas[Par]), CALCULATE(MAX(Prioridades[Volumen]), Prioridades[Escenario] = s))
+
+// Prioridades
+Candidatas =
+    DISTINCTCOUNT(Prioridades[Par])
+
+// Prioridades
+Mejor nota =
+    MAXX(VALUES(Rutas[Par]), [Puntos])
+
+// Prioridades
+Prioridad máxima =
+    VAR pares = FILTER(VALUES(Rutas[Ruta]), NOT ISBLANK([Posición])) RETURN CONCATENATEX(TOPN(1, pares, [Posición], ASC), Rutas[Ruta], "")
+
+// Pronosticos
+Proyección =
+    SUM(Pronosticos[Central])
+
+// Pronosticos
+Pares previstos =
+    DISTINCTCOUNT(Pronosticos[Par])
+
+// Pronosticos
+Banda inferior =
+    IF(HASONEVALUE(Rutas[Par]), SUM(Pronosticos[Baja]))
+
+// Pronosticos
+Banda superior =
+    IF(HASONEVALUE(Rutas[Par]), SUM(Pronosticos[Alta]))
+
+// Errores
+WAPE =
+    IF(HASONEVALUE(Errores[Algoritmo]), DIVIDE(SUM(Errores[Absoluto]), SUM(Errores[Real])))
+
+// Errores
+MAE =
+    IF(HASONEVALUE(Errores[Algoritmo]), AVERAGE(Errores[Absoluto]))
+
+// Errores
+RMSE =
+    IF(HASONEVALUE(Errores[Algoritmo]), SQRT(AVERAGE(Errores[Cuadrado])))
+
+// Errores
+WAPE SARIMA =
+    CALCULATE([WAPE], Errores[Algoritmo] = "SARIMA")
+
+// Errores
+Pares de prueba =
+    DISTINCTCOUNT(Errores[Par])
+
+// Pruebas
+Selecciones =
+    COUNTROWS(Pruebas)
+
+// Pruebas
+Evaluables =
+    COUNT(Pruebas[Acierto])
+
+// Pruebas
+Aciertos =
+    SUM(Pruebas[Acierto])
+
+// Pruebas
+Aumentan =
+    SUM(Pruebas[Positivo])
+
+// Pruebas
+Tasa de aciertos =
+    DIVIDE([Aciertos], [Evaluables])
+
+// Pruebas
+Tasa Equilibrado =
+    CALCULATE([Tasa de aciertos], Pruebas[Regla] = "Equilibrado")
+
+// Pruebas
+Tasa Volumen =
+    CALCULATE([Tasa de aciertos], Pruebas[Regla] = "Volumen")
+
+// Pruebas
+Ventaja en pp =
+    IF(NOT ISBLANK([Tasa Equilibrado]) && NOT ISBLANK([Tasa Volumen]), 100 * ([Tasa Equilibrado] - [Tasa Volumen]))
+
+// Pruebas
+Cortes =
+    DISTINCTCOUNT(Pruebas[Corte])

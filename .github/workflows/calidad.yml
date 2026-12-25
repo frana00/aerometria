@@ -1,0 +1,14 @@
+name: Verificar datos e informe
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  controles:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Comprobar los cuatro agregados
+        working-directory: datos/eda
+        run: sha256sum --check datos.sha256 despegues.sha256 grupo_mes.sha256
+      - name: Verificar la instantánea del modelo y los resultados
+        run: python3 powerbi/verificar.py

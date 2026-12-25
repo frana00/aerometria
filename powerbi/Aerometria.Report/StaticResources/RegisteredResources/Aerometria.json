@@ -1,0 +1,14 @@
+{
+  "name": "Aerometria",
+  "dataColors": [
+    "#007C77",
+    "#153552",
+    "#BD502D",
+    "#4678AB",
+    "#B58D36",
+    "#5CA9AD"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#153552",
+  "tableAccent": "#007C77"
+}

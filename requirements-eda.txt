@@ -1,0 +1,5 @@
+-r requirements.txt
+numpy>=1.23,<3
+matplotlib==3.10.8
+ipykernel>=6.15,<7
+jupyterlab>=3.4,<5

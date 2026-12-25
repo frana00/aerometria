@@ -1,0 +1,231 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.1.0/schema.json",
+  "name": "8141811f76885d3e9ab9",
+  "position": {
+    "x": 520,
+    "y": 288,
+    "height": 522,
+    "width": 890,
+    "z": 10,
+    "tabOrder": 10
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Prioridades"
+                    }
+                  },
+                  "Property": "Posición"
+                }
+              },
+              "queryRef": "Prioridades.Posición",
+              "nativeQueryRef": "Posición"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Rutas"
+                    }
+                  },
+                  "Property": "Ruta"
+                }
+              },
+              "queryRef": "Rutas.Ruta",
+              "nativeQueryRef": "Ruta"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Prioridades"
+                    }
+                  },
+                  "Property": "Pax móviles"
+                }
+              },
+              "queryRef": "Prioridades.Pax móviles",
+              "nativeQueryRef": "Pax móviles"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Prioridades"
+                    }
+                  },
+                  "Property": "Avance anual"
+                }
+              },
+              "queryRef": "Prioridades.Avance anual",
+              "nativeQueryRef": "Avance anual"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Prioridades"
+                    }
+                  },
+                  "Property": "HHI móvil"
+                }
+              },
+              "queryRef": "Prioridades.HHI móvil",
+              "nativeQueryRef": "HHI móvil"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Prioridades"
+                    }
+                  },
+                  "Property": "Variación prevista"
+                }
+              },
+              "queryRef": "Prioridades.Variación prevista",
+              "nativeQueryRef": "Variación prevista"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Prioridades"
+                    }
+                  },
+                  "Property": "Variabilidad interanual"
+                }
+              },
+              "queryRef": "Prioridades.Variabilidad interanual",
+              "nativeQueryRef": "Variabilidad interanual"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Prioridades"
+                    }
+                  },
+                  "Property": "Error previo"
+                }
+              },
+              "queryRef": "Prioridades.Error previo",
+              "nativeQueryRef": "Error previo"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Prioridades"
+                  }
+                },
+                "Property": "Posición"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Criterios · tasas sobre períodos comparables'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#153552'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
