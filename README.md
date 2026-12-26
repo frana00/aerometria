@@ -1,31 +1,45 @@
 # Aerometría · Selección de rutas aéreas en Chile
 
-**Si un equipo comercial solo puede estudiar cinco rutas por semestre, ¿le basta con elegir las de mayor tráfico?**
+**Si solo pudiera estudiar cinco rutas aéreas por semestre, ¿bastaría con elegir las de más pasajeros?**
 
-Con datos públicos de la Junta de Aeronáutica Civil de Chile, reconstruí once decisiones entre mayo de 2021 y mayo de 2026. Una estrategia que combinó seis indicadores acertó en **41 de 55 selecciones**. Elegir las rutas con más pasajeros acertó en **31 de 55**.
+En los once semestres que reconstruí, no. Combinar seis indicadores acertó en **41 de 55 selecciones**. Elegir las rutas con más pasajeros acertó en **31 de 55**.
 
 **[Explorar los resultados](https://frana00.github.io/datos/aerometria/#backtesting)** · [Ver el análisis en Python](notebooks/06_backtesting.ipynb) · [Revisar SQL](sql/01_modelo.sql) · [Power BI y DAX](powerbi/README.md)
 
+## Las preguntas y lo que encontré
+
+### ¿Combinar indicadores acierta más que mirar solo el volumen?
+
+Sí en este período. La estrategia equilibrada ganó en siete semestres y empató en cuatro. La diferencia fue de **18,18 puntos porcentuales** antes del redondeo.
+
 [![Aciertos por semestre para seis estrategias de selección de rutas](docs/figuras/backtesting_estrategias.png)](notebooks/06_backtesting.ipynb)
-
-## Cómo medí un acierto
-
-En cada corte, cada estrategia eligió cinco pares de localidades con la información histórica disponible en la serie hasta ese mes. Comparé el tráfico de pago de los seis meses siguientes con el de los mismos meses del año anterior. Conté un acierto si la variación del par superó a la nacional. Una ruta que cae un 1 % cuando el mercado cae un 3 % cumple ese criterio.
 
 | Estrategia | Aciertos | Tasa |
 | --- | ---: | ---: |
-| Equilibrada | 41 de 55 | 74,55 % |
+| Equilibrada, con seis indicadores | 41 de 55 | 74,55 % |
 | Solo volumen | 31 de 55 | 56,36 % |
 
-La diferencia fue de **18,18 puntos porcentuales** antes del redondeo. Las rutas pueden repetirse. En los siete cortes con ventaja ganó la estrategia equilibrada y en cuatro hubo empate.
+### ¿Y si los datos llegan con un mes de retraso?
 
-**¿Cuánto depende el resultado del momento de publicación?** Al simular un mes de retraso en los datos, la comparación pasó a 38 frente a 31. Los datos son revisados y el modelo y los pesos se eligieron tras explorar la serie. Queda por comprobar si la ventaja se mantiene en decisiones futuras.
+Al simularlo, la estrategia equilibrada baja de 41 a 38 aciertos. Elegir por volumen se mantiene en 31.
 
-## Qué investigaría antes de recomendar una ruta
+### ¿Qué ruta estudiaría primero?
 
-En noviembre de 2026, Santiago–Rapa Nui lideró la clasificación equilibrada entre 33 candidatas. Al quitar la concentración de mercado, cayó al octavo lugar y Santiago–Calama quedó primera. Estudiaría las barreras de entrada en Rapa Nui antes de interpretar la presencia de un solo grupo como una oportunidad. Para estimar rentabilidad harían falta tarifas, capacidad y costos.
+Con datos hasta noviembre de 2026, Santiago–Rapa Nui lidera la clasificación equilibrada entre 33 candidatas. Al quitar la concentración de mercado cae al octavo lugar y Santiago–Calama queda primera. El primer puesto depende mucho de ese indicador. [Comparar escenarios](https://frana00.github.io/datos/aerometria/#oportunidades)
 
-[Comparar escenarios](https://frana00.github.io/datos/aerometria/#oportunidades) · [Resultados y gráficos de cada análisis](docs/resultados.md)
+## Mi conclusión
+
+Usaría la estrategia equilibrada para decidir qué rutas estudiar primero. En Rapa Nui empezaría por las barreras de entrada, porque la presencia de un solo grupo aéreo no basta para hablar de una oportunidad.
+
+**Lo que no puedo afirmar.** Los aciertos no indican si una ruta es rentable. Para estimarlo harían falta tarifas, capacidad y costos. Los datos son revisados y elegí el modelo y los pesos después de explorar la serie, así que queda por comprobar si la ventaja se mantiene en decisiones futuras.
+
+## Cómo medí un acierto
+
+Con datos públicos de la Junta de Aeronáutica Civil de Chile, reconstruí once decisiones entre mayo de 2021 y mayo de 2026. En cada corte, cada estrategia eligió cinco pares de localidades con la información histórica disponible en la serie hasta ese mes. Las rutas pueden repetirse entre cortes.
+
+Comparé el tráfico de pago de los seis meses siguientes con el de los mismos meses del año anterior. Conté un acierto si la variación del par superó a la nacional. Una ruta que cae un 1 % cuando el mercado cae un 3 % cumple ese criterio.
+
+[Resultados y gráficos de cada análisis](docs/resultados.md)
 
 ## Cómo construí el análisis
 
