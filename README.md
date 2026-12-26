@@ -6,6 +6,10 @@ En los once semestres que reconstruí, no. Combinar seis indicadores acertó en 
 
 **[Explorar los resultados](https://frana00.github.io/datos/aerometria/#backtesting)** · [Ver el análisis en Python](notebooks/06_backtesting.ipynb) · [Revisar SQL](sql/01_modelo.sql) · [Power BI y DAX](powerbi/README.md)
 
+## Por qué me lo pregunté
+
+Me interesa la industria aérea y quería entender cómo se decide qué rutas merecen atención. Empecé por lo más obvio, las que mueven más pasajeros, y quise comprobar si bastaba.
+
 ## Las preguntas y lo que encontré
 
 ### ¿Combinar indicadores acierta más que mirar solo el volumen?
